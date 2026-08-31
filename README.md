@@ -1,6 +1,8 @@
 # High-Availability-Network Setup
 
-This documentation outlines the process of creating a high-availability network infrastructure in AWS with monitoring via DataDog and Slack integration.
+> This documentation outlines the process of creating a high-availability network infrastructure in AWS with monitoring via DataDog and Slack integration.
+>
+> Next Step: Host a web based game library on **[my website / server](probsacloud.online)** braching from this architecture
 
 ## STEP 1 - CREATE NETWORK IN AWS
 
@@ -158,29 +160,29 @@ Enabled flow logs to capture IP traffic information:
 
 ### Hosted Zone Configuration
 
-1. Navigated to **Route 53 > Hosted zones** and created a new Public Hosted Zone[cite: 1].
-2. Copied the four assigned AWS Name Servers[cite: 1].
-3. Logged into domain registrar (Namecheap) and replaced default Name Servers with the AWS Name Servers to delegate DNS management[cite: 1].
+1. Navigated to **Route 53 > Hosted zones** and created a new Public Hosted Zone
+2. Copied the four assigned AWS Name Servers
+3. Logged into domain registrar (Namecheap) and replaced default Name Servers with the AWS Name Servers to delegate DNS managemenr
 
 ### Alias Record Setup
 
-1. Created a new **A Record** in the hosted zone, keeping the record name blank for root domain routing[cite: 1].
-2. Toggled **Alias** to ON[cite: 1].
-3. Routed traffic to the Application Load Balancer (ALB) endpoint[cite: 1].
-4. Verified that the domain successfully resolved to the application[cite: 1].
+1. Created a new **A Record** in the hosted zone, keeping the record name blank for root domain routing
+2. Toggled **Alias** to ON
+3. Routed traffic to the Application Load Balancer (ALB) endpoint
+4. Verified that the domain successfully resolved to the application
 
 ## STEP 9 - HTTPS & SSL CERTIFICATE SETUP
 
 ### ACM Certificate Provisioning
 
-1. Navigated to **AWS Certificate Manager (ACM)** and requested a public SSL certificate for the custom domain[cite: 1].
-2. Created the required CNAME DNS records directly in Route 53 to validate domain ownership[cite: 1].
-3. Monitored verification status until the certificate status updated to **Issued**[cite: 1].
+1. Navigated to **AWS Certificate Manager (ACM)** and requested a public SSL certificate for the custom domain
+2. Created the required CNAME DNS records directly in Route 53 to validate domain ownership
+3. Monitored verification status until the certificate status updated to **Issued**
 
 ### HTTPS Listener & ALB Configuration
 
-1. Navigated to **EC2 > Load Balancers** and selected the Application Load Balancer[cite: 1].
-2. Added a new **HTTPS (Port 443)** listener and attached the newly issued ACM SSL certificate[cite: 1].
-3. Configured rule actions to route incoming HTTPS traffic directly to the Target Group[cite: 1].
-4. Reconfigured/edited the original HTTP (Port 80) listener to redirect traffic to the HTTPS URL path[cite: 1].
-5. Tested and verified secure access via `https://probsacloud.online`[cite: 1].
+1. Navigated to **EC2 > Load Balancers** and selected the Application Load Balancer
+2. Added a new **HTTPS (Port 443)** listener and attached the newly issued ACM SSL certificate
+3. Configured rule actions to route incoming HTTPS traffic directly to the Target Group
+4. Reconfigured/edited the original HTTP (Port 80) listener to redirect traffic to the HTTPS URL path
+5. Tested and verified secure access via `https://probsacloud.online`
