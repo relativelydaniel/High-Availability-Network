@@ -2,7 +2,7 @@
 
 > This documentation outlines the process of creating a high-availability network infrastructure in AWS with monitoring via DataDog and Slack integration.
 >
-> Next Step: Host a web based game library on **[my website / server](probsacloud.online)** braching from this architecture
+> PENDING: Merging / Extending HA NETWORK and JET BLUE to create my portfolio website and replicating it’s architecture with Cloudflare, Bash and Terraform
 
 ## STEP 1 - CREATE NETWORK IN AWS
 
