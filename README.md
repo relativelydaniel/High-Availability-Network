@@ -2,7 +2,12 @@
 
 > This documentation outlines the process of creating a high-availability network infrastructure in AWS with monitoring via DataDog and Slack integration.
 >
-> PENDING: Merging / Extending HA NETWORK and JET BLUE to create my portfolio website and replicating it’s architecture with Cloudflare, Bash and Terraform
+> PENDING: Using Cloudflare, Terrafor, and Bash to create a reusable template and blueprint for multi project deployment; replicating and revamping the original Highly Available architecture and setup below
+> 
+
+# PART 1 - ORIGINAL AWS ARCHITECTURE AND TECHNICAL DOCUMENTATION
+
+(refer to the Architecture folder for more details)
 
 ## STEP 1 - CREATE NETWORK IN AWS
 
